@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LastSeat — The E12 experiment</title>
+    <style>
+      :root {
+        --ink: #151424;
+        --paper: #f7f4ec;
+        --lime: #d3ff65;
+        --lilac: #b9a4ff;
+        --line: #d1cec8;
+        --mono: ui-monospace, Menlo, Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        margin: auto;
+        max-width: 1520px;
+        padding: 0 4.2% 28px;
+        font:
+          16px/1.45 Arial,
+          Helvetica,
+          sans-serif;
+      }
+      button {
+        cursor: pointer;
+        color: inherit;
+        background: none;
+        border: 0;
+        border-radius: 7px;
+        padding: 10px 14px;
+        font: 600 15px Arial;
+        min-height: 42px;
+        transition:
+          background 0.16s,
+          transform 0.16s;
+      }
+      button:hover {
+        background: #e3dfd8;
+      }
+      button:active {
+        transform: translateY(2px);
+      }
+      button:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #8458f4;
+        outline-offset: 3px;
+      }
+      button:disabled {
+        cursor: wait;
+        opacity: 0.6;
+      }
+      header,
+      .row,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header {
+        height: 72px;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        font-size: 24px;
+        letter-spacing: -1.3px;
+        font-weight: 900;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .logo {
+        display: inline-block;
+        transform: rotate(-13deg);
+        background: var(--ink);
+        padding: 5px 10px;
+        color: var(--lime);
+        font: 900 15px var(--mono);
+        border-radius: 4px;
+        mask:
+          radial-gradient(circle at left, transparent 3px, black 3.5px) left/51% 100% no-repeat,
+          radial-gradient(circle at right, transparent 3px, black 3.5px) right/51% 100% no-repeat;
+      }
+      small,
+      .mono,
+      .kicker {
+        font: 12px/1.5 var(--mono);
+      }
+      .kicker {
+        text-transform: uppercase;
+        letter-spacing: 1.3px;
+        font-weight: bold;
+      }
+      header small {
+        margin-right: auto;
+        color: #585569;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(38px, 4.25vw, 65px);
+        line-height: 1.04;
+        letter-spacing: -0.057em;
+        margin: 27px 0 25px;
+      }
+      h1 i {
+        font: italic 1em/1 Georgia;
+        color: #6743bc;
+        letter-spacing: -0.06em;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1.64fr) minmax(365px, 1fr);
+        gap: clamp(24px, 3.5vw, 60px);
+      }
+      #hall {
+        background: radial-gradient(ellipse at 50% 2%, #40336d 0, transparent 64%), #131223;
+        color: white;
+        position: relative;
+        border-radius: 16px;
+        padding: 19px 21px 13px;
+        overflow: hidden;
+      }
+      #hall .row {
+        position: relative;
+        z-index: 1;
+      }
+      #hall .kicker {
+        color: #d6caef;
+      }
+      #map {
+        display: block;
+        width: 100%;
+        margin: -5px auto;
+        max-height: clamp(345px, 31vw, 484px);
+        overflow: visible;
+      }
+      #map g[tabindex] {
+        cursor: pointer;
+        outline: none;
+      }
+      #map g[tabindex]:hover use,
+      #map g[tabindex]:focus-visible use {
+        color: white;
+      }
+      #map g[tabindex]:focus-visible {
+        outline: 2px solid white;
+      }
+      .legend {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        font: 12px var(--mono);
+        color: #ddd7ef;
+      }
+      .dot {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        margin-right: 6px;
+        background: #786c9e;
+      }
+      .lime {
+        background: var(--lime);
+      }
+      #inspect {
+        color: #dfd6f5;
+        font: 13px var(--mono);
+        border: 1px solid #554f71;
+        padding: 7px 11px;
+        min-height: 36px;
+      }
+      #inspect:hover {
+        background: #443966;
+      }
+      #ring {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulse 1.9s ease-out infinite;
+      }
+      @keyframes pulse {
+        0% {
+          transform: scale(0.7);
+          opacity: 0.95;
+        }
+        100% {
+          transform: scale(1.55);
+          opacity: 0;
+        }
+      }
+      #queue {
+        margin-top: 15px;
+      }
+      .queuebar {
+        height: 7px;
+        background: #dbd7d2;
+        margin: 11px 0 8px;
+        overflow: hidden;
+        border-radius: 4px;
+      }
+      .queuebar div {
+        background: #7951d1;
+        height: 100%;
+        transition: width 0.5s;
+      }
+      #next {
+        font: 13px var(--mono);
+        color: #555168;
+      }
+      #desk {
+        min-width: 0;
+        padding-top: 3px;
+      }
+      .step {
+        color: #65419f;
+      }
+      .line {
+        height: 1px;
+        background: var(--line);
+        margin: 16px 0;
+      }
+      h2 {
+        font-size: clamp(26px, 2.4vw, 38px);
+        letter-spacing: -0.045em;
+        line-height: 1.08;
+        margin: 10px 0;
+      }
+      p {
+        color: #514e60;
+        line-height: 1.45;
+      }
+      #actions {
+        margin: 18px 0;
+        display: grid;
+        gap: 8px;
+        grid-template-columns: 1fr 1fr;
+      }
+      #actions button {
+        border: 1px solid #c4c0be;
+      }
+      #actions .primary,
+      .primary {
+        background: var(--ink);
+        color: white;
+        grid-column: 1/-1;
+        border: 0;
+        min-height: 53px;
+        font-size: 17px;
+      }
+      #actions .primary:hover,
+      .primary:hover {
+        background: #473276;
+      }
+      .primary b {
+        color: var(--lime);
+        float: right;
+      }
+      #actions .cut {
+        color: #902d12;
+        background: #ffe0cf;
+        border-color: #f5b697;
+      }
+      #actions .cut:hover {
+        background: #ffc4a5;
+      }
+      #ticket {
+        background: #e8e3f9;
+        border-radius: 10px;
+        position: relative;
+        overflow: hidden;
+        mask:
+          radial-gradient(circle at 0 58px, transparent 7px, black 7.5px) left/51% 100% no-repeat,
+          radial-gradient(circle at 100% 58px, transparent 7px, black 7.5px) right/51% 100%
+            no-repeat;
+      }
+      #ticket.paid {
+        background: #def4ac;
+      }
+      #ticket .stub {
+        height: 58px;
+        padding: 0 19px;
+        border-bottom: 1px dashed #716a83;
+      }
+      .stub strong {
+        font-size: 21px;
+        letter-spacing: -1px;
+      }
+      .ticketbody {
+        padding: 14px 19px;
+        display: grid;
+        gap: 11px;
+      }
+      .ticketbody .row {
+        align-items: baseline;
+      }
+      #receipt {
+        display: block;
+        overflow-wrap: anywhere;
+        font: 13px var(--mono);
+        margin-top: 4px;
+      }
+      #bars {
+        height: 23px;
+        width: 100%;
+        opacity: 0.77;
+        background: repeating-linear-gradient(
+          90deg,
+          currentColor 0 2px,
+          transparent 2px 5px,
+          currentColor 5px 6px,
+          transparent 6px 9px,
+          currentColor 9px 13px,
+          transparent 13px 15px,
+          currentColor 15px 16px,
+          transparent 16px 20px,
+          currentColor 20px 23px,
+          transparent 23px 27px
+        );
+      }
+      #ledger {
+        padding-top: 16px;
+        margin-top: 20px;
+        border-top: 1px solid var(--line);
+      }
+      #ledger button {
+        padding: 4px 0;
+        color: #5c399f;
+        min-height: 32px;
+      }
+      #ledger button:hover {
+        text-decoration: underline;
+        background: none;
+      }
+      #events {
+        list-style: none;
+        margin: 8px 0;
+        padding: 0;
+        font: 13px/1.5 var(--mono);
+        max-height: 330px;
+        overflow: auto;
+      }
+      #events li {
+        display: grid;
+        grid-template-columns: 110px 1fr auto;
+        gap: 7px;
+        padding: 6px 0;
+        border-bottom: 1px solid #e0ddd4;
+      }
+      time {
+        color: #665f76;
+      }
+      footer {
+        margin-top: 20px;
+        flex-wrap: wrap;
+        color: #5b5867;
+      }
+      footer button,
+      header button {
+        border: 1px solid #c4bfbe;
+      }
+      #notice {
+        color: #9d320e;
+        font-weight: bold;
+      }
+      dialog {
+        max-width: min(520px, 94vw);
+        background: var(--paper);
+        color: var(--ink);
+        border: none;
+        border-radius: 14px;
+        padding: 26px;
+      }
+      dialog::backdrop {
+        background: #0d0a22bb;
+      }
+      dialog p,
+      dialog ol {
+        margin: 16px 0;
+      }
+      dialog ol {
+        padding-left: 24px;
+        line-height: 1.8;
+      }
+      dialog .primary {
+        width: 100%;
+      }
+      #bad {
+        font-weight: bold;
+        color: #a0360d;
+      }
+      #hint {
+        color: #615976;
+        font-size: 14px;
+      }
+      #perf {
+        display: block;
+        margin-top: 8px;
+      }
+      .hide,
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 920px) {
+        main {
+          grid-template-columns: 1fr 340px;
+          gap: 20px;
+        }
+        #hall {
+          padding: 13px;
+        }
+        .legend {
+          gap: 8px;
+          font-size: 11px;
+        }
+        #map {
+          margin: 16px 0;
+        }
+        body {
+          padding: 0 3% 20px;
+        }
+      }
+      @media (max-width: 760px) {
+        body {
+          padding: 0 16px 24px;
+        }
+        header {
+          height: auto;
+          padding: 12px 0;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+        header small {
+          order: 3;
+          width: 100%;
+        }
+        h1 {
+          font-size: clamp(32px, 7.7vw, 48px);
+          margin: 17px 0;
+        }
+        h1 i {
+          display: block;
+        }
+        main {
+          display: block;
+        }
+        #map {
+          max-height: 295px;
+          margin: 0 auto;
+        }
+        #hall {
+          padding: 12px;
+          border-radius: 11px;
+        }
+        #hall .kicker {
+          font-size: 10px;
+        }
+        #queue {
+          margin-top: 11px;
+        }
+        .queuebar {
+          margin: 6px 0;
+        }
+        #next {
+          font-size: 11px;
+        }
+        #desk {
+          margin-top: 15px;
+        }
+        #actions {
+          margin: 12px 0;
+        }
+        #events li {
+          grid-template-columns: 85px 1fr auto;
+          font-size: 11px;
+        }
+        #ledger .row {
+          flex-wrap: wrap;
+        }
+        #inspect {
+          font-size: 11px;
+          padding: 4px 7px;
+        }
+        #receipt {
+          font-size: 12px;
+        }
+        .brand {
+          font-size: 21px;
+        }
+        p {
+          font-size: 15px;
+        }
+        #ledger {
+          margin-top: 15px;
+        }
+        #actions button {
+          font-size: 14px;
+          padding: 10px 6px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      #summary {
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      #proof {
+        font-weight: bold;
+        color: #38295e;
+        font-size: 14px;
+      }
+      #diagnostics {
+        margin-top: 9px;
+        color: #594687;
+        font-size: 14px;
+      }
+      summary {
+        cursor: pointer;
+        padding: 5px 0;
+        width: fit-content;
+      }
+      #perf {
+        font: 14px/1.45 Arial;
+        margin-top: 4px;
+      }
+      #actions .cut {
+        font-size: 14px;
+      }
+      #events .loss {
+        color: #963616;
+        font-weight: bold;
+      }
+      #events .recovery {
+        color: #4f338d;
+        font-weight: bold;
+      }
+      #events li {
+        padding: 5px 0;
+      }
+      #ledger {
+        margin-top: 14px;
+        padding-top: 12px;
+      }
+      #ledger button:disabled {
+        display: none;
+      }
+      #notice:not(:empty) {
+        margin: 8px 0 14px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      :focus-visible {
+        outline: 3px solid #7846ca;
+        outline-offset: 2px;
+      }
+      #map g[tabindex]:focus-visible use {
+        color: #fff;
+      }
+      #desk {
+        overflow-wrap: anywhere;
+      }
+      #actions {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      }
+      #next {
+        line-height: 1.5;
+      }
+      @media (max-width: 480px) {
+        #queue .row {
+          flex-wrap: wrap;
+          gap: 4px;
+        }
+        #hall .legend {
+          gap: 6px;
+          font-size: 10px;
+        }
+        #hall .row {
+          gap: 5px;
+        }
+        #inspect {
+          padding: 3px;
+          font-size: 10px;
+        }
+        #next {
+          overflow-wrap: anywhere;
+        }
+        #events li {
+          grid-template-columns: 82px 1fr 42px;
+        }
+        #proof {
+          font-size: 13px;
+        }
+        #summary {
+          margin-top: 11px;
+        }
+        #ledger .row {
+          gap: 4px;
+        }
+        #ledger button {
+          font-size: 13px;
+        }
+        .ticketbody .row {
+          flex-wrap: wrap;
+          gap: 4px;
+        }
+        #actions .cut {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span class="logo">E</span>LastSeat</div>
+      <small id="mode"></small><button id="reset">↻ Start over</button>
+    </header>
+    <h1>1,000 buyers want <i>the last seat.</i></h1>
+    <main>
+      <div>
+        <div id="hall">
+          <div class="row">
+            <span class="kicker">Echo Hall / Main floor</span><span class="kicker">Night 01</span>
+          </div>
+          <svg
+            id="map"
+            viewBox="0 0 700 416"
+            role="group"
+            aria-label="Concert seating. Select a row to inspect it, or select E12."
+          >
+            <defs>
+              <linearGradient id="stage" x2="0" y2="1">
+                <stop stop-color="#66519c" />
+                <stop offset="1" stop-color="#302951" />
+              </linearGradient>
+              <linearGradient id="beam" x2="0" y2="1">
+                <stop stop-color="#c2a4ff" stop-opacity=".23" />
+                <stop offset="1" stop-color="#b197ff" stop-opacity="0" />
+              </linearGradient>
+              <g id="chair">
+                <rect x="-8" y="-8" width="16" height="13" rx="4" fill="currentColor" />
+                <path
+                  d="M-9 -1V5Q-9 9 -5 9H5Q9 9 9 5V-1"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+              </g>
+            </defs>
+            <path d="M190 13H510L486 58Q350 92 214 58Z" fill="url(#stage)" stroke="#b59bea" />
+            <path d="M214 64Q350 99 486 64" fill="none" stroke="#b69dff" stroke-width="3" />
+            <g fill="url(#beam)">
+              <path d="M220 64L36 248H172Z" />
+              <path d="M480 64L664 248H528Z" />
+              <path d="M288 78L161 311H327Z" />
+              <path d="M412 78L539 311H373Z" />
+            </g>
+            <text
+              x="350"
+              y="46"
+              fill="white"
+              font-size="16"
+              letter-spacing="6"
+              text-anchor="middle"
+            >
+              STAGE
+            </text>
+            <path
+              d="M137 19Q48 41 10 152M563 19Q652 41 690 152"
+              stroke="#79699e"
+              fill="none"
+              stroke-width="2"
+            />
+            <g id="rows"></g>
+            <g id="focusSeat" role="button" tabindex="0" aria-label="Inspect seat E12"></g>
+          </svg>
+          <div class="row">
+            <div class="legend">
+              <span><i class="dot"></i>Already taken</span
+              ><span><i class="dot lime"></i><span id="legend">Last seat</span></span>
+            </div>
+            <button id="inspect">About E12 ↗</button>
+          </div>
+        </div>
+        <div id="queue">
+          <div class="row">
+            <b id="qtitle">Waiting room</b><span class="mono" id="qcount"></span>
+          </div>
+          <div class="queuebar"><div id="fill"></div></div>
+          <div id="next"></div>
+          <details id="diagnostics">
+            <summary>How this run works</summary>
+            <p id="perf"></p>
+          </details>
+        </div>
+      </div>
+      <div id="desk">
+        <div>
+          <div class="row">
+            <span id="phase" class="kicker step"></span
+            ><span id="clock" role="timer" aria-live="off" class="mono"></span>
+          </div>
+          <div role="status" aria-atomic="true">
+            <h2 id="headline"></h2>
+            <p id="copy"></p>
+            <span id="spoken" class="sr"></span>
+          </div>
+        </div>
+        <div id="actions">
+          <button id="go" class="primary" disabled>Opening the venue…</button
+          ><button id="cut" hidden class="cut">Lose the confirmation</button
+          ><button id="expire" hidden>Let hold expire</button>
+        </div>
+        <p id="notice" role="alert"></p>
+        <div id="ticket" role="group" aria-label="Simulated ticket">
+          <div class="row stub">
+            <strong>Echo Hall</strong><b class="mono">ROW E　/　SEAT 12</b>
+          </div>
+          <div class="ticketbody">
+            <div class="row"><span class="kicker" id="paid"></span><b id="amount"></b></div>
+            <div><small>Receipt ID</small><span id="receipt"></span></div>
+            <div id="bars" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div id="summary"><span id="hint"></span><span id="proof" class="mono"></span></div>
+      </div>
+    </main>
+    <section id="ledger">
+      <div class="row">
+        <b>What happened <small>· UTC</small></b
+        ><button id="expand" aria-controls="events" aria-expanded="false">Show all ↓</button>
+      </div>
+      <ol id="events" tabindex="0" aria-label="Event history in time order"></ol>
+    </section>
+    <footer>
+      <button id="compare">How could E12 sell twice? ↗</button
+      ><small>Meridian Engineering · Independent simulation · No real payments</small>
+    </footer>
+    <dialog id="dialog" aria-labelledby="dtitle">
+      <div class="row">
+        <b id="dialogLabel" class="kicker">Separate example · Your seat won’t change</b
+        ><button id="close" aria-label="Close">✕</button>
+      </div>
+      <h2 id="dtitle"></h2>
+      <div id="detail"></div>
+    </dialog>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        local = location.protocol === 'file:',
+        total = 1000
+      let state,
+        sim,
+        deadline = 0,
+        busy = false,
+        lost = false,
+        expanded = false,
+        perf = null,
+        replays = 0
+      const buyer = (id) => '#' + String(id).padStart(4, '0')
+      $('mode').textContent = local
+        ? 'Offline demo · Simulated payments'
+        : 'Local server · Simulated payments'
+      const chair = (x, y, angle) =>
+        `<use href="#chair" transform="translate(${x} ${y}) rotate(${angle})"/>`
+      let coords,
+        rowSizes = []
+      for (let r = 0; r < 10; r++) {
+        const count = 14 + 2 * Math.min(r, 6),
+          letter = 'ABCDEFGHIJ'[r],
+          gap = r > 5 ? 15 : 0
+        rowSizes.push(count)
+        let content = ''
+        for (let j = 0; j < count; j++) {
+          let offset = j - (count - 1) / 2,
+            x = offset * 23 + (Math.abs(offset) > count * 0.26 ? Math.sign(offset) * 22 : 0)
+          let y = 112 + r * 30 + gap - 0.00096 * x * x
+          if (r === 4 && j === 11) coords = [350 + x, y]
+          else content += chair(350 + x, y, -x * 0.104)
+        }
+        let dx = count * 11.5 + 34,
+          dy = 117 + r * 30 + gap - 0.00096 * dx * dx
+        for (let x of [350 - dx, 350 + dx])
+          content += `<text x="${x}" y="${dy}" font-size="14" fill="#c6bddf" text-anchor="middle">${letter}</text>`
+        $('rows').insertAdjacentHTML(
+          'beforeend',
+          `<g tabindex="0" role="button" aria-label="Inspect row ${letter}" data-row="${r}" color="${r % 2 ? '#796ea0' : '#695f90'}">${content}</g>`,
+        )
+      }
+      $('focusSeat').setAttribute('transform', `translate(${coords.join(' ')})`)
+      $('focusSeat').innerHTML =
+        '<circle id="ring" r="17" fill="none" stroke="#d3ff65" stroke-width="2"/><circle r="14" fill="#16192a" stroke="#d3ff65"/><use href="#chair" color="#d3ff65"/><path d="M10 -11L35 -41H48" fill="none" stroke="#d3ff65" stroke-width="2"/><rect x="47" y="-59" width="68" height="34" rx="8" fill="#d3ff65"/><text x="81" y="-36" text-anchor="middle" font-size="22" font-weight="bold">E12</text>'
+      function inspect(r = 4) {
+        if (!state?.audit) return
+        $('dialogLabel').textContent = 'Echo Hall · Main floor'
+        const letter = 'ABCDEFGHIJ'[r],
+          n = rowSizes[r]
+        $('dtitle').textContent = r === 4 ? 'Row E · Seat 12' : 'Row ' + letter
+        $('detail').innerHTML =
+          '<p>' +
+          n +
+          ' seats in this row. ' +
+          (r === 4
+            ? 'The other 21 were already sold. E12 is ' +
+              (state.tickets
+                ? 'sold to ' + buyer(state.buyer)
+                : state.buyer
+                  ? 'held by ' + buyer(state.buyer)
+                  : 'available') +
+              '. This is a simulated $85 ticket.'
+            : 'All seats here were sold before the race. Look for E12, the highlighted seat.') +
+          '</p>'
+        $('dialog').showModal()
+      }
+      document.querySelectorAll('#map [tabindex]').forEach((g) => {
+        g.onclick = () => inspect(Number(g.dataset.row ?? 4))
+        g.onkeydown = (e) => {
+          if (['Enter', ' '].includes(e.key)) {
+            e.preventDefault()
+            g.onclick()
+          }
+        }
+      })
+      $('close').onclick = () => $('dialog').close()
+      $('inspect').onclick = () => inspect()
+      $('compare').onclick = () => {
+        $('dialogLabel').textContent = 'Separate example · Your seat won’t change'
+        $('dtitle').textContent = 'What if both buyers see E12 first?'
+        $('detail').innerHTML =
+          '<p>Here, the box office checks availability only when someone opens the seat map. See what happens if two buyers open it together.</p><ol id="steps" aria-live="polite"></ol><p id="bad" role="status"></p><button class="primary" id="advance">A checks the seat →</button>'
+        let available = true,
+          seen = [],
+          issued = [],
+          i = 0
+        $('advance').onclick = () => {
+          if (i === 4) {
+            $('dialog').close()
+            return
+          }
+          let who = i % 2,
+            label = who ? 'B' : 'A'
+          if (i < 2) seen[who] = available
+          else if (seen[who]) {
+            available = false
+            issued.push(label)
+          }
+          $('steps').insertAdjacentHTML(
+            'beforeend',
+            '<li>' +
+              label +
+              (i < 2 ? ' sees that E12 is free.' : ' buys E12 without checking again.') +
+              '</li>',
+          )
+          i++
+          $('bad').textContent =
+            issued.length +
+            (issued.length === 1 ? ' ticket issued.' : ' tickets issued.') +
+            (i === 4
+              ? ' The second buyer relied on an old answer. LastSeat checks who holds E12 before it issues the ticket.'
+              : '')
+          $('advance').textContent = [
+            '',
+            'B checks the seat →',
+            'A buys E12 →',
+            'B buys E12 →',
+            'Back to my run',
+          ][i]
+        }
+        $('dialog').showModal()
+      }
+    </script>
+    <script>
+      // Local mode models the same user-visible sequence. It does not measure concurrency.
+      let offlineRun = 0
+      function simulate(op) {
+        const log = (text, id = null) =>
+          sim.audit.push([text, id, new Date().toISOString().slice(11, 23)])
+        if (op === 'new') {
+          offlineRun++
+          sim = {
+            count: 0,
+            buyer: null,
+            tickets: 0,
+            charges: 0,
+            waiting: 0,
+            queue: [],
+            receipt: null,
+            audit: [],
+            left: 0,
+          }
+          log('Inventory opened')
+        }
+        if (op === 'race') {
+          log('Race started')
+          sim.line = Array.from({ length: total }, (_, i) => ((i * 733 + 416) % 1000) + 1)
+          sim.count = sim.line.length
+          sim.buyer = sim.line.shift()
+          sim.left = 120
+          log('Hold granted', sim.buyer)
+          log('1000 admissions recorded')
+        }
+        if (op === 'expire' && !sim.tickets) {
+          log('Hold expired', sim.buyer)
+          sim.buyer = sim.line.shift() ?? null
+          sim.left = 120
+          if (sim.buyer) log('Hold granted', sim.buyer)
+        }
+        if (op === 'pay' || op === 'drop') {
+          if (sim.receipt) log('Receipt replayed', sim.buyer)
+          else {
+            sim.receipt = 'DEMO-E12-' + offlineRun + '-' + buyer(sim.buyer).slice(1)
+            sim.charges = sim.tickets = 1
+            log('Charge recorded', sim.buyer)
+            log('Ticket issued', sim.buyer)
+          }
+          if (op === 'drop') log('Response cut requested', sim.buyer)
+        }
+        sim.queue = sim.tickets ? [] : (sim.line?.slice(0, 5) ?? [])
+        sim.waiting = sim.tickets ? 0 : (sim.line?.length ?? 0)
+        return structuredClone(sim)
+      }
+      async function request(op) {
+        if (local) return simulate(op)
+        const response = await fetch('/api', {
+          signal: AbortSignal.timeout(15000),
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ op, show: state?.show, buyer: state?.buyer }),
+        })
+        const body = await response.json()
+        if (!response.ok) throw Error(body.error)
+        return body
+      }
+      function clock() {
+        const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000))
+        $('clock').textContent =
+          state?.buyer && !state.tickets
+            ? 'Hold ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0')
+            : ''
+        return left
+      }
+      const labels = {
+        'Inventory opened': 'E12 available',
+        'Race started': 'The queue opened',
+        '1000 admissions recorded': 'All 1,000 requests processed',
+        'Hold granted': 'Seat held for two minutes',
+        'Hold expired': 'Hold expired without payment',
+        'Charge recorded': 'Simulated $85 payment recorded',
+        'Ticket issued': 'Ticket issued for E12',
+        'Response cut requested': 'Confirmation lost on the way back',
+        'Receipt replayed': 'Original receipt returned',
+      }
+      function audit() {
+        const s = state
+        $('proof').textContent =
+          s.charges +
+          (s.charges === 1 ? ' charge' : ' charges') +
+          ' / ' +
+          s.tickets +
+          (s.tickets === 1 ? ' ticket' : ' tickets')
+        // Summarize consecutive retries without burying the event that triggered them.
+        const brief = []
+        for (const entry of s.audit) {
+          const [a, b, t] = entry
+          if (
+            s.tickets &&
+            ![
+              'Charge recorded',
+              'Ticket issued',
+              'Response cut requested',
+              'Receipt replayed',
+            ].includes(a) &&
+            !a.startsWith('Rejected')
+          )
+            continue
+          if (a === 'Receipt replayed' && brief.at(-1)?.[0] === a) {
+            const last = brief.at(-1)
+            last[2] = t
+            last[3]++
+          } else brief.push([a, b, t, 1])
+        }
+        const compact = brief.slice(-5)
+        if (s.tickets && brief.length > 5) {
+          compact.splice(
+            0,
+            compact.length,
+            ...brief.filter((x) =>
+              ['Charge recorded', 'Ticket issued', 'Response cut requested'].includes(x[0]),
+            ),
+            ...brief
+              .slice(-2)
+              .filter(
+                (x) =>
+                  !['Charge recorded', 'Ticket issued', 'Response cut requested'].includes(x[0]),
+              ),
+          )
+        }
+        const rows = expanded ? s.audit : compact
+        $('events').innerHTML = rows
+          .map(([a, b, t, n]) => {
+            const cls =
+              a === 'Response cut requested' ? 'loss' : a === 'Receipt replayed' ? 'recovery' : ''
+            const text = n > 1 ? 'Same receipt returned on ' + n + ' retries' : labels[a] || a
+            return `<li class="${cls}"><time>${t}</time><span>${text}</span><b>${b ? buyer(b) : '—'}</b></li>`
+          })
+          .join('')
+        $('events').scrollTop = $('events').scrollHeight
+        $('expand').textContent = expanded
+          ? 'Show summary ↑'
+          : 'Full history (' + s.audit.length + ') ↓'
+        $('expand').setAttribute('aria-expanded', expanded)
+        $('expand').disabled = s.audit.length === compact.length
+      }
+      $('expand').onclick = () => {
+        expanded = !expanded
+        audit()
+      }
+      function paint() {
+        const s = state,
+          sold = !!s.tickets,
+          held = !!s.buyer && !sold,
+          id = buyer(s.buyer),
+          empty = s.count && !s.buyer
+        const hadLoss = s.audit.some(([a]) => a === 'Response cut requested')
+        const timedOut = s.audit.some(([a]) => a === 'Hold expired')
+        replays = s.audit.filter(([a]) => a === 'Receipt replayed').length
+        lost =
+          sold &&
+          s.audit.findLast(
+            ([a]) => a === 'Response cut requested' || a === 'Receipt replayed',
+          )?.[0] === 'Response cut requested'
+        const running = s.phase === 'running'
+        $('legend').textContent = sold ? 'E12 booked' : held ? 'On hold' : 'Available'
+        $('ring').style.display = sold ? 'none' : ''
+        $('phase').textContent = running
+          ? 'Queue open'
+          : lost
+            ? 'Connection interrupted'
+            : sold
+              ? 'Booking confirmed'
+              : held
+                ? 'Checkout'
+                : empty
+                  ? 'Queue closed'
+                  : 'Before checkout'
+        $('headline').textContent = running
+          ? 'Checking the queue…'
+          : lost
+            ? 'Did the payment go through?'
+            : sold
+              ? 'E12 went to ' + id + '.'
+              : held
+                ? (timedOut ? 'Next up: ' : 'Reserved for ') + id
+                : empty
+                  ? 'The queue is empty.'
+                  : 'Who gets E12?'
+        $('copy').textContent = running
+          ? 'Reopen this run in a moment. If the server stopped mid-race, start over.'
+          : lost
+            ? 'Yes. The buyer missed the confirmation, but the ticket is on file. Retry to get the receipt.'
+            : sold
+              ? replays
+                ? hadLoss
+                  ? 'The retry recovered the original receipt. You can see where the connection dropped in the history below.'
+                  : 'The second request returned the original receipt. Check the history below for each attempt.'
+                : 'What happens if the buyer clicks twice? Retry the purchase and watch the receipt number.'
+              : held
+                ? timedOut
+                  ? 'The last buyer ran out of time and paid nothing. The next buyer has two minutes.'
+                  : 'What if the connection drops right after checkout? Choose “Lose the confirmation” to try it.'
+                : empty
+                  ? 'Start over to let another group try.'
+                  : 'The first buyer gets two minutes to check out. If time runs out, the seat goes to the next person in line.'
+        $('go').innerHTML =
+          (running
+            ? 'Refresh queue'
+            : lost
+              ? 'Retry checkout'
+              : sold
+                ? 'Retry purchase'
+                : held
+                  ? 'Simulate $85 payment'
+                  : empty
+                    ? 'Start over'
+                    : 'Open the queue') + ' <b aria-hidden="true">→</b>'
+        $('cut').hidden = $('expire').hidden = !held || running
+        $('qtitle').textContent = sold ? 'Queue closed' : s.count ? 'In line' : 'Waiting room'
+        $('qcount').textContent = sold
+          ? s.count.toLocaleString('en-US') + ' buyers · 0 waiting'
+          : s.count
+            ? s.waiting + ' waiting'
+            : '1,000 buyers ready'
+        $('fill').style.width = s.count / 10 + '%'
+        $('next').textContent = s.queue.length
+          ? 'Next: ' + s.queue.map(buyer).join(' › ')
+          : sold
+            ? 'Start over to try letting the hold expire.'
+            : empty
+              ? 'No one is waiting.'
+              : 'See who’s next once the queue opens.'
+        $('perf').textContent = local
+          ? 'This offline page steps through a fixed order in memory. Open the Python app to run the PostgreSQL test.'
+          : perf
+            ? perf.attempts.toLocaleString('en-US') +
+              ' admission attempts. Peak in flight: ' +
+              perf.peak +
+              '. Errors: ' +
+              perf.errors +
+              '. ' +
+              (perf.p95 !== null
+                ? '95% of successful attempts finished within ' + perf.p95 + ' ms (rounded). '
+                : '') +
+              'Measured on the local server, excluding browser time and worker queueing.'
+            : 'The Python server uses up to 16 workers. PostgreSQL checks one request at a time for E12. Timing is shown here after a run.'
+        $('ticket').classList.toggle('paid', sold && !lost)
+        $('paid').textContent = lost
+          ? 'Confirmation missing'
+          : sold
+            ? 'Admit one · ' + id
+            : held
+              ? 'On hold · ' + id
+              : 'Reserved seating'
+        $('amount').textContent = '$85 · Demo'
+        $('receipt').textContent = lost ? 'Not received' : s.receipt || 'Available after checkout'
+        $('bars').style.opacity = sold && !lost ? '.82' : '.16'
+        $('hint').textContent = sold ? 'Recorded at checkout' : 'Simulated checkout'
+        clock()
+        audit()
+        $('spoken').textContent =
+          $('proof').textContent +
+          (replays ? ' · Receipt returned ' + replays + (replays === 1 ? ' time' : ' times') : '')
+      }
+      let disconnected = false
+      function accept(s, op) {
+        state = s
+        disconnected = false
+        if (op === 'new') {
+          expanded = false
+          perf = null
+        }
+        if (op === 'race') perf = s.stats
+        deadline = Date.now() + s.left * 1000
+        if (!local)
+          try {
+            sessionStorage.setItem('lastseat', s.show)
+          } catch {}
+        paint()
+      }
+      async function act(op) {
+        if (busy) return
+        busy = true
+        const trigger = document.activeElement
+        const controls = ['go', 'expire', 'cut', 'reset']
+        const restore = controls.includes(trigger?.id)
+        $('notice').textContent = ''
+        for (const id of controls) $(id).disabled = true
+        try {
+          if (op === 'race') {
+            $('headline').textContent = 'Finding the first buyer…'
+            $('go').textContent = 'Opening the queue…'
+            $('fill').style.width = '70%'
+            $('qcount').textContent = 'Checking requests…'
+          }
+          if (
+            local &&
+            state?.buyer &&
+            !state.tickets &&
+            Date.now() >= deadline &&
+            ['pay', 'drop'].includes(op)
+          ) {
+            op = 'expire'
+            $('notice').textContent = 'The hold expired before payment.'
+          }
+          if (op === 'drop') {
+            try {
+              await request('drop')
+            } catch (e) {
+              if (!(e instanceof TypeError)) throw e
+            }
+            accept(await request('state'), 'state')
+            if (!state.receipt)
+              $('notice').textContent =
+                'No payment was recorded. Check who holds E12 before trying again.'
+          } else {
+            const started = Date.now()
+            const result = await request(op)
+            if (op === 'race') {
+              const delay = Math.max(0, 650 - (Date.now() - started))
+              await new Promise((r) => setTimeout(r, delay))
+              result.left = Math.max(0, result.left - delay / 1000)
+            }
+            accept(result, op)
+          }
+        } catch (e) {
+          let refreshed = false
+          if (!local && state?.show && op !== 'state') {
+            try {
+              accept(await request('state'), 'state')
+              refreshed = true
+            } catch {}
+          }
+          if (refreshed) {
+            $('notice').textContent =
+              op === 'new'
+                ? 'Couldn’t start over. Your previous run is still here.'
+                : e.message === 'Hold expired' || e.message === 'Stale hold'
+                  ? 'That hold ended. Check the new buyer above.'
+                  : 'The request didn’t finish normally. The current booking is shown above.'
+          } else {
+            disconnected = true
+            $('headline').textContent = 'We couldn’t check E12.'
+            $('copy').textContent =
+              'Check that the local server is running. Refresh the booking before trying another payment.'
+            $('phase').textContent = 'Status unknown'
+            $('notice').textContent = state?.audit
+              ? 'The last known details may be out of date.'
+              : 'If the saved run no longer exists, choose Start over.'
+            $('go').textContent = 'Refresh booking'
+            $('cut').hidden = $('expire').hidden = true
+            $('clock').textContent = ''
+          }
+        } finally {
+          busy = false
+          for (const id of controls) $(id).disabled = false
+          if (restore && document.activeElement === document.body)
+            (trigger.hidden ? $('go') : trigger).focus({ preventScroll: true })
+        }
+      }
+      $('go').onclick = () =>
+        act(
+          disconnected
+            ? state?.show
+              ? 'state'
+              : 'new'
+            : state.phase === 'running'
+              ? 'state'
+              : !state.count
+                ? 'race'
+                : state.buyer
+                  ? 'pay'
+                  : 'new',
+        )
+      $('reset').onclick = (e) => {
+        if (e.detail < 2) act('new')
+      }
+      $('cut').onclick = () => act('drop')
+      $('expire').onclick = (e) => {
+        if (e.detail < 2) act('expire')
+      }
+      setInterval(() => {
+        if (
+          !busy &&
+          !disconnected &&
+          state?.buyer &&
+          !state.tickets &&
+          state.phase !== 'running' &&
+          clock() === 0
+        )
+          act(local ? 'expire' : 'state')
+      }, 500)
+      let saved
+      if (!local)
+        try {
+          saved = sessionStorage.getItem('lastseat')
+        } catch {}
+      if (saved) state = { show: saved }
+      act(saved ? 'state' : 'new')
+    </script>
+  </body>
+</html>
