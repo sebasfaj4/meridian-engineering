@@ -6,13 +6,13 @@ The part I wanted to test comes just after checkout. The box office has issued E
 
 Echo Hall is fictional. Every $85 charge is a test record. The app never contacts a payment provider.
 
-[Download the offline demo](https://github.com/sebasfaj4/meridian-engineering/raw/refs/heads/main/LastSeat/demo.html?download=1) · [Watch the 30-second video](https://raw.githubusercontent.com/sebasfaj4/meridian-engineering/main/LastSeat/LastSeat.mp4) · [Test runs](https://github.com/sebasfaj4/meridian-engineering/actions/workflows/lastseat.yml)
+[Download the offline demo](https://github.com/sebasfaj4/meridian-engineering/raw/refs/heads/main/LastSeat/demo.html?download=1) · [30-second video (MP4)](https://raw.githubusercontent.com/sebasfaj4/meridian-engineering/main/LastSeat/LastSeat.mp4) · [Test runs](https://github.com/sebasfaj4/meridian-engineering/actions/workflows/lastseat.yml)
 
 ![Echo Hall after three retries, with one charge and one ticket](LastSeat.png)
 
 ## Try it in 30 seconds
 
-Open [demo.html](demo.html) in a browser. It works offline.
+If your browser shows code, open [demo.html](demo.html) on GitHub and select **Download raw file**. Double-click the saved HTML file to play offline.
 
 1. **Open the queue** and find the buyer holding E12. The next five buyers appear below the map.
 2. Choose **Lose the confirmation**. This completes the simulated purchase and cuts the reply. The buyer sees no receipt. Look just below the ticket to check what the box office recorded.

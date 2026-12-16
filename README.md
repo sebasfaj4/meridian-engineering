@@ -6,9 +6,9 @@ Three independent projects built around simulated incidents, transactions and se
 
 1,000 buyers want the last seat at Echo Hall. The box office issues the ticket, but the connection drops before the buyer sees a receipt. Try checkout again and see what happens to the charge.
 
-[Download the offline demo](https://github.com/sebasfaj4/meridian-engineering/raw/refs/heads/main/LastSeat/demo.html?download=1) · [Watch the 30-second video](https://raw.githubusercontent.com/sebasfaj4/meridian-engineering/main/LastSeat/LastSeat.mp4) · [Test runs](https://github.com/sebasfaj4/meridian-engineering/actions/workflows/lastseat.yml)
+[Download the offline demo](https://github.com/sebasfaj4/meridian-engineering/raw/refs/heads/main/LastSeat/demo.html?download=1) · [30-second video (MP4)](https://raw.githubusercontent.com/sebasfaj4/meridian-engineering/main/LastSeat/LastSeat.mp4) · [Test runs](https://github.com/sebasfaj4/meridian-engineering/actions/workflows/lastseat.yml)
 
-Open the downloaded HTML in your browser. For the database race, see [setup and measured results](LastSeat/README.md). The local Python app starts its own PostgreSQL cluster.
+If your browser shows code, open [demo.html](LastSeat/demo.html) on GitHub and select **Download raw file**. Double-click the saved HTML file to play offline. For the database race, see [setup and measured results](LastSeat/README.md). The local Python app starts its own PostgreSQL cluster.
 
 [![LastSeat showing the booking history for E12](LastSeat/LastSeat.png)](LastSeat/README.md)
 
