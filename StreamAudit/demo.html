@@ -1,0 +1,74 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:26px 4%;max-width:1250px;font:15px/1.5 Arial,sans-serif}header,article,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding-bottom:18px;border-bottom:1px solid var(--line);font:bold 20px Arial}small,th,label{font:12px monospace;letter-spacing:1px;text-transform:uppercase}h1{font-size:clamp(34px,5vw,62px);letter-spacing:-2px;margin:28px 0 4px;line-height:1.1}button{font:bold 14px Arial;border:1px solid var(--line);padding:11px 15px;background:transparent;color:inherit;cursor:pointer;border-radius:7px}button:hover,button.on{background:var(--accent);color:var(--ink)}section{padding:20px;margin:18px 0;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{border-bottom:1px solid var(--line);padding:10px 8px}nav{justify-content:flex-start;margin-top:21px}h2{margin:0;font-size:20px}strong{font-size:34px;letter-spacing:-1px;display:block}p{opacity:.83}aside{display:flex;gap:25px;flex-wrap:wrap;margin:20px 0}aside div{flex:auto}footer{font:12px monospace;margin:24px 0}
+</style>
+<script>
+const data=[{"metrics": [["Sales", 0, 0, 0, 0, 65000], ["Support", 0, 0, 0, 0, 92], ["Telemetry", 0, 0, 0, 0, 1000]], "timeline": [], "log": [], "counts": {}}, {"metrics": [["Sales", 2, 60000, 30000.0, 1, 65000], ["Support", 0, 0, 0, 0, 92], ["Telemetry", 0, 0, 0, 0, 1000]], "timeline": [["Sales", "S1", 1, 10000, 10000, "Normal"], ["Sales", "S3", 9, 50000, 60000, "High"]], "log": [[2, "{\"source\": \"Sales\", \"id\": \"S3\", \"minute\": 9, \"value\": 50000}", "Accepted"], [1, "{\"source\": \"Sales\", \"id\": \"S1\", \"minute\": 1, \"value\": 10000}", "Accepted"]], "counts": {"Accepted": 2}}, {"metrics": [["Sales", 2, 60000, 30000.0, 1, 65000], ["Support", 2, 92, 46.0, 1, 92], ["Telemetry", 0, 0, 0, 0, 1000]], "timeline": [["Sales", "S1", 1, 10000, 10000, "Normal"], ["Support", "T1", 2, 12, 12, "Normal"], ["Support", "T2", 6, 80, 92, "High"], ["Sales", "S3", 9, 50000, 60000, "High"]], "log": [[4, "{\"source\": \"Support\", \"id\": \"T2\", \"minute\": 6, \"value\": 80}", "Accepted"], [3, "{\"source\": \"Support\", \"id\": \"T1\", \"minute\": 2, \"value\": 12}", "Accepted"], [2, "{\"source\": \"Sales\", \"id\": \"S3\", \"minute\": 9, \"value\": 50000}", "Accepted"], [1, "{\"source\": \"Sales\", \"id\": \"S1\", \"minute\": 1, \"value\": 10000}", "Accepted"]], "counts": {"Accepted": 4}}, {"metrics": [["Sales", 2, 60000, 30000.0, 1, 65000], ["Support", 2, 92, 46.0, 1, 92], ["Telemetry", 2, 1000, 500.0, 1, 1000]], "timeline": [["Sales", "S1", 1, 10000, 10000, "Normal"], ["Support", "T1", 2, 12, 12, "Normal"], ["Telemetry", "M1", 3, 100, 100, "Normal"], ["Support", "T2", 6, 80, 92, "High"], ["Telemetry", "M2", 7, 900, 1000, "High"], ["Sales", "S3", 9, 50000, 60000, "High"]], "log": [[6, "{\"source\": \"Telemetry\", \"id\": \"M2\", \"minute\": 7, \"value\": 900}", "Accepted"], [5, "{\"source\": \"Telemetry\", \"id\": \"M1\", \"minute\": 3, \"value\": 100}", "Accepted"], [4, "{\"source\": \"Support\", \"id\": \"T2\", \"minute\": 6, \"value\": 80}", "Accepted"], [3, "{\"source\": \"Support\", \"id\": \"T1\", \"minute\": 2, \"value\": 12}", "Accepted"], [2, "{\"source\": \"Sales\", \"id\": \"S3\", \"minute\": 9, \"value\": 50000}", "Accepted"], [1, "{\"source\": \"Sales\", \"id\": \"S1\", \"minute\": 1, \"value\": 10000}", "Accepted"]], "counts": {"Accepted": 6}}, {"metrics": [["Sales", 2, 60000, 30000.0, 1, 65000], ["Support", 2, 92, 46.0, 1, 92], ["Telemetry", 2, 1000, 500.0, 1, 1000]], "timeline": [["Sales", "S1", 1, 10000, 10000, "Normal"], ["Support", "T1", 2, 12, 12, "Normal"], ["Telemetry", "M1", 3, 100, 100, "Normal"], ["Support", "T2", 6, 80, 92, "High"], ["Telemetry", "M2", 7, 900, 1000, "High"], ["Sales", "S3", 9, 50000, 60000, "High"]], "log": [[10, "{\"source\": \"Telemetry\"}", "Invalid schema"], [9, "{\"source\": \"Support\", \"id\": \"T3\", \"minute\": 5, \"value\": -5}", "Invalid field"], [8, "{\"source\": \"Sales\", \"id\": \"S1\", \"minute\": 1, \"value\": 999}", "Key conflict"], [7, "{\"source\": \"Sales\", \"id\": \"S1\", \"minute\": 1, \"value\": 10000}", "Duplicate"], [6, "{\"source\": \"Telemetry\", \"id\": \"M2\", \"minute\": 7, \"value\": 900}", "Accepted"], [5, "{\"source\": \"Telemetry\", \"id\": \"M1\", \"minute\": 3, \"value\": 100}", "Accepted"], [4, "{\"source\": \"Support\", \"id\": \"T2\", \"minute\": 6, \"value\": 80}", "Accepted"], [3, "{\"source\": \"Support\", \"id\": \"T1\", \"minute\": 2, \"value\": 12}", "Accepted"], [2, "{\"source\": \"Sales\", \"id\": \"S3\", \"minute\": 9, \"value\": 50000}", "Accepted"], [1, "{\"source\": \"Sales\", \"id\": \"S1\", \"minute\": 1, \"value\": 10000}", "Accepted"]], "counts": {"Accepted": 6, "Duplicate": 1, "Invalid field": 1, "Invalid schema": 1, "Key conflict": 1}}, {"metrics": [["Sales", 3, 65000, 21666.67, 1, 65000], ["Support", 2, 92, 46.0, 1, 92], ["Telemetry", 2, 1000, 500.0, 1, 1000]], "timeline": [["Sales", "S1", 1, 10000, 10000, "Normal"], ["Support", "T1", 2, 12, 12, "Normal"], ["Telemetry", "M1", 3, 100, 100, "Normal"], ["Sales", "S2", 4, 5000, 15000, "Normal"], ["Support", "T2", 6, 80, 92, "High"], ["Telemetry", "M2", 7, 900, 1000, "High"], ["Sales", "S3", 9, 50000, 65000, "High"]], "log": [[11, "{\"source\": \"Sales\", \"id\": \"S2\", \"minute\": 4, \"value\": 5000}", "Late accepted"], [10, "{\"source\": \"Telemetry\"}", "Invalid schema"], [9, "{\"source\": \"Support\", \"id\": \"T3\", \"minute\": 5, \"value\": -5}", "Invalid field"], [8, "{\"source\": \"Sales\", \"id\": \"S1\", \"minute\": 1, \"value\": 999}", "Key conflict"], [7, "{\"source\": \"Sales\", \"id\": \"S1\", \"minute\": 1, \"value\": 10000}", "Duplicate"], [6, "{\"source\": \"Telemetry\", \"id\": \"M2\", \"minute\": 7, \"value\": 900}", "Accepted"], [5, "{\"source\": \"Telemetry\", \"id\": \"M1\", \"minute\": 3, \"value\": 100}", "Accepted"], [4, "{\"source\": \"Support\", \"id\": \"T2\", \"minute\": 6, \"value\": 80}", "Accepted"], [3, "{\"source\": \"Support\", \"id\": \"T1\", \"minute\": 2, \"value\": 12}", "Accepted"], [2, "{\"source\": \"Sales\", \"id\": \"S3\", \"minute\": 9, \"value\": 50000}", "Accepted"], [1, "{\"source\": \"Sales\", \"id\": \"S1\", \"minute\": 1, \"value\": 10000}", "Accepted"]], "counts": {"Accepted": 6, "Duplicate": 1, "Invalid field": 1, "Invalid schema": 1, "Key conflict": 1, "Late accepted": 1}}, {"metrics": [["Sales", 3, 65000, 21666.67, 1, 65000], ["Support", 2, 92, 46.0, 1, 92], ["Telemetry", 2, 1000, 500.0, 1, 1000]], "timeline": [["Sales", "S1", 1, 10000, 10000, "Normal"], ["Support", "T1", 2, 12, 12, "Normal"], ["Telemetry", "M1", 3, 100, 100, "Normal"], ["Sales", "S2", 4, 5000, 15000, "Normal"], ["Support", "T2", 6, 80, 92, "High"], ["Telemetry", "M2", 7, 900, 1000, "High"], ["Sales", "S3", 9, 50000, 65000, "High"]], "log": [[11, "{\"source\": \"Sales\", \"id\": \"S2\", \"minute\": 4, \"value\": 5000}", "Late accepted"], [10, "{\"source\": \"Telemetry\"}", "Invalid schema"], [9, "{\"source\": \"Support\", \"id\": \"T3\", \"minute\": 5, \"value\": -5}", "Invalid field"], [8, "{\"source\": \"Sales\", \"id\": \"S1\", \"minute\": 1, \"value\": 999}", "Key conflict"], [7, "{\"source\": \"Sales\", \"id\": \"S1\", \"minute\": 1, \"value\": 10000}", "Duplicate"], [6, "{\"source\": \"Telemetry\", \"id\": \"M2\", \"minute\": 7, \"value\": 900}", "Accepted"], [5, "{\"source\": \"Telemetry\", \"id\": \"M1\", \"minute\": 3, \"value\": 100}", "Accepted"], [4, "{\"source\": \"Support\", \"id\": \"T2\", \"minute\": 6, \"value\": 80}", "Accepted"], [3, "{\"source\": \"Support\", \"id\": \"T1\", \"minute\": 2, \"value\": 12}", "Accepted"], [2, "{\"source\": \"Sales\", \"id\": \"S3\", \"minute\": 9, \"value\": 50000}", "Accepted"], [1, "{\"source\": \"Sales\", \"id\": \"S1\", \"minute\": 1, \"value\": 10000}", "Accepted"]], "counts": {"Accepted": 6, "Duplicate": 1, "Invalid field": 1, "Invalid schema": 1, "Key conflict": 1, "Late accepted": 1}}], el=id=>document.getElementById(id);
+async function api(action){
+let r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action})})
+if(!r.ok)throw Error();return r.json()}
+window.onunhandledrejection=()=>alert('Request failed. Check the local Python server.')
+function table(head,rows){return '<table><tr>'+head.split('|').map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'}
+</script>
+<style>
+section{border:none;border-radius:0;padding:0;background:none;margin:24px 0}aside{gap:16px;font:13px monospace}button{font-size:13px}select{padding:8px}td{font:14px monospace}h2{font-size:18px}footer{line-height:1.7}button:focus-visible{outline:3px solid #ba782b}
+</style>
+<title>StreamAudit</title><script>
+let step=data?4:0
+async function run(action){
+if(data)step=action==='Reset'?0:action==='Read'?step:steps.indexOf(action)+1
+let result=data?data[step]:await api(action)
+
+
+el('buttons').innerHTML=[...labels,'Reset'].map((v,i)=>`<button aria-pressed="${!!data&&step===i+1}" class="${data&&step===i+1?'on':''}" onclick="run(steps[${i}]||'Reset')">${data&&i<labels.length?(i+1)+' · ':''}${v}</button>`).join('')
+render(result,action)}
+</script>
+<style>
+body{background:#faf8f1;color:#202d28;--line:#d5d6c9;--accent:#125344;--ink:white;max-width:1190px}
+header{font: bold 25px Georgia;border-bottom:3px double #264238}
+h1{font:normal clamp(34px,4.6vw,56px)/1.14 Georgia;letter-spacing:-1.5px;margin:15px 0}
+h2{font:normal 24px Georgia}button{padding:9px 12px;border-radius:2px}nav{gap:6px;margin:8px 0}
+#focus{border-left:4px solid #ae4523;padding-left:22px;margin:26px 0}
+#focus.ok{border-color:#125344}aside{padding:12px 0;border-block:1px solid #79887d;margin:12px 0}
+th,td{text-align:right}th:first-child,td:first-child{text-align:left}th{color:#596e61}
+mark{background:#fae1cb;color:#8c3013;padding:3px 6px}em{color:#125344;font-style:normal}
+progress{accent-color:#125344;width:100px}textarea{width:100%;padding:12px}summary{cursor:pointer}
+#status,#intro,footer{color:#52695f;font-size:13px}#intro{margin-bottom:4px}#status{min-height:20px}
+#receipt{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font:15px monospace}#receipt span{background:#e5ebdf;padding:8px}
+#receipt .missing{border:1px dashed #ae4523;background:none;color:#913116}
+</style>
+<style>.credit{display:block;max-width:62ch;margin-top:6px;font:normal 14px/1.4 Arial,sans-serif;color:#435d51}</style>
+<header><div>StreamAudit<span class="credit">I made this example for Ascent AI Labs to see how a late sale could explain a $50 gap.</span></div><small id=mode></small></header>
+<div id=focus></div><p id=intro></p><nav id=buttons></nav><p id=status></p>
+<details id=upload hidden><summary>Import a JSON array</summary><textarea aria-label="JSON records" id=raw rows=4>[{"source":"Sales","id":"S4","minute":12,"value":700}]</textarea><button onclick="send()">Import</button></details>
+<main id=view></main>
+
+<footer>Meridian Engineering · Systems &amp; Data / Personal portfolio<br>I keep the first valid record for each source and ID. That prevents double counting, but a correction needs review.<br>High flags start at 50,000 cents, 60 minutes or 500 ms. Controls are fixed for this simulated batch.</footer>
+<script>
+el('mode').textContent=data?'Simulated batch / replay':'Simulated batch / local'
+el('intro').textContent=data?'Jump to any stage of the import. Each stage includes the previous ones.':'Load each source once, then try the test records. Reset clears local data.'
+const labels=['Sales','Support','Telemetry','Test bad rows','Add late sale','Rebuild totals']
+const steps=['Sales','Support','Telemetry','Dirty batch','Late arrival','Replay all']
+if(!data)el('upload').hidden=false
+async function send(){
+try{let r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'Import',records:JSON.parse(el('raw').value)})})
+render(await r.json(),'Import')}catch{alert('Check JSON array and 64 KiB request limit.')}}
+const escapeText=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let rows
+function filter(x){
+el('timeline').innerHTML=table('Source|ID|Minute|Value|Running total|Rule',rows.filter(r=>x==='All'||r[0]===x).map(r=>[...r.slice(0,5),r[5]==='High'?'<mark>High</mark>':'Normal']))}
+function render({metrics,timeline,counts,log},action){
+rows=timeline
+el('status').textContent=action==='Replay all'?'Totals rebuilt from the delivery log.':Object.entries(counts).map(([k,v])=>k+' '+v).join(' · ')||'No deliveries yet.'
+
+let sales=timeline.filter(r=>r[0]==='Sales'),gap=65000-metrics[0][2]
+let money=v=>'$'+(v/100).toLocaleString('en-US',{minimumFractionDigits:2})
+let heading=!sales.length?'Which sales are missing?':gap===0?'Sales match the $650 control.':'Sales are '+money(Math.abs(gap))+(gap>0?' short.':' over.')
+let missing=sales.some(r=>r[1]==='S1')&&sales.some(r=>r[1]==='S3')&&!sales.some(r=>r[1]==='S2')
+el('focus').className=gap?'':'ok'
+el('focus').innerHTML='<h1>'+heading+'</h1><div id=receipt>'+sales.slice(0,6).map(r=>(missing&&r[1]==='S3'?'<span class=missing>S2 · missing</span> → ':'')+'<span>'+r[1]+' · '+money(r[3])+'</span>').join(' → ')+(sales.length>6?' …':'')+'</div><p>'+(!sales.length?'Load Sales to compare the first two records with the control.':missing?'S2 hasn’t arrived yet. Add the late sale and check the running total by minute.':gap?'Check the delivery log before changing the control.':'Rebuild the totals from the log. The same deliveries should give the same result.')+'</p>'
+el('view').innerHTML='<aside>'+Object.values(counts).reduce((s,n)=>s+n,0)+((log.length===1)?' delivery':' deliveries')+'　 /　 '+rows.length+' unique　 /　 '+(counts.Duplicate||0)+((counts.Duplicate===1)?' duplicate':' duplicates')+'　 /　 '+((counts['Invalid field']||0)+(counts['Invalid schema']||0)+(counts['Key conflict']||0))+' quarantined</aside>'+
+'<section><h2>Totals by source</h2>'+table('Source|Unit|Rows|Mean|High|Total|Control|Progress|Gap',metrics.map(([s,n,t,m,h,c],i)=>[s,['¢','min','ms'][i],n,m,h,t,c,`<progress value="${t}" max="${c}"></progress>`,c===t?'<em>Matched</em>':'<mark>'+(c-t)+'</mark>']))+'</section><section><article><h2>Events by minute</h2><select aria-label=Source onchange="filter(this.value)"><option>All</option><option>Sales</option><option>Support</option><option>Telemetry</option></select></article><div id=timeline></div></section><section><h2>Delivery log</h2>'+table('#|Payload|Decision',log.map(([i,r,o])=>[i,escapeText(r),o]))+'</section>'
+filter('All')}
+run('Read')
+</script></html>

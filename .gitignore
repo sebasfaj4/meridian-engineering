@@ -1,0 +1,8 @@
+.DS_Store
+*.sqlite*
+*.db
+__pycache__/
+*.pyc
+.env*
+*.zip
+Meridian-Guide.md
